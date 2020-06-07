@@ -17,7 +17,7 @@ Docker is an program that is used to create a container to execute programs or c
 ### Creating a Docker Image
 Docker images are created by defining what packages and programs the you want in a container. This can be thought of as downloading an Operating System, usually Ubuntu, and installing the packages you want to run the program. But when built, the image will be consistent with no changes/updates which could break programs on a normal OS. 
 
-This specification is done in a Dockerfile. Checkout an example [here](). The following is a minimal example that outlines the most useful commands.
+This specification is done in a Dockerfile. Checkout an example [here](https://github.com/vanstrn/Robot/blob/master/docker/ros2-dev/Dockerfile). The following is a minimal example that outlines the most useful commands.
 ```
 FROM ubuntu:bionic 
 
@@ -39,10 +39,14 @@ ENTRYPOINT [ "/entrypoint.sh" ]
 
 When the Dockerfile is complete you can build the image with the following command. 
 
-`docker build --rm -t _image_name_ -f path/to/dockerfile/Dockerfile path/to/build/directory`
+`docker build --rm -t _account_name_/_image_name_ -f path/to/dockerfile/Dockerfile path/to/build/directory`
+
+The docker image will be created with  _account_name_/_image_name_. This is a common practice for Dockerhub. If just using image locally one can use just _image_name_ instead.
 
 ### Making a Container with a Docker Image
 With an image you are now able to create containers to execute your code. This simplest way to do this is with `docker run _account_name_/_image_name_ _command_to_run_`. This will create a docker container based on the image and run the specified command. 
+
+Launch an interactive docker container with `docker run -it _account_name_/_image_name_ bash`
 
 By default the docker containers have little access to the computer can be run on, however permissions can be added to increase the functionality of the container. An complex run command is as follows:
 
