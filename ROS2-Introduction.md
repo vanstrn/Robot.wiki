@@ -1,14 +1,20 @@
 ## Basic Description
 ROS is a Open Source infrastructure that is easily learned and ...
 
-### Nodes
-ROS is structured on the basis that one will create many modular nodes to execute functions. These nodes are connected by a number of different processes, Messages, Services and Parameters
+## Terminology and COncepts
+- _Nodes_ - 
+A node is a piece of code that will accomplishes a specific function. ROS is structured on the basis that one will create many modular nodes to solve different parts of the overall task. These nodes are connected by a number of different processes: Messages, Services and Parameters.
+- _Messages_ - 
+A message is a structured piece of data that is sent between different nodes. This is the main way information is shared between nodes in ROS. Messages types are defined beforehand and have to conform to the defined structure.
+- _Topic_ - 
+A topic is a channel which is used to pass messages a specific message type. This is the primary way to control how information is passed between different nodes. 
+- _Subscribing/Publishing_ -
+Subscribing is the act when a node actively requests information from a specific topic. Publishing is sending a message on specific topic.
+- _Services_ -
+A service is call/return based method, which operates similar to a message. Data is sent on a specific service topic and it expects a defined return signal.
+- _Parameters_ -
+Parameters are a way to control a Node's functionality from the outside.
 
-### Messages
-
-### Services
-
-### Parameters
 
 ## Installation?
 - For system install follow instructions [here](https://index.ros.org/doc/ros2/Installation/)
@@ -25,20 +31,25 @@ See [official ROS2 CLI cheat sheet](https://github.com/ubuntu-robotics/ros2_chea
 
 ## How to code this stuff:
 
-### Nodes
-#### Python
+### Node in Python
 1. Begin by creating a node and defining the functions.
 ```
-import stuff
+import rclpy
+from rclpy.node import Node
+from geometry_msgs.msg import Twist
+from sensor_msgs.msg import Joy
 
 class ExampleNode(Node):
     def __init__(self):
         super().__init__('example_node')
-        # Initializing the Parameters and all the IO of the Node
-    def callback1(self,data):
-        # Creating a callback to execute when a message is received
-    def function(self,args):
-         #Define a function to do something
+        self.subscriber = self.create_subscription(Joy, '/joy', self.subscription_callback,10)
+        self.publisher = self.create_publisher(Twist, '/cmd_vel', 1)
+        timer = self.create_timer(1, self.timer_callback)
+
+    def subscription_callback(self,data):
+        # Creating a callback to execute when a message is received on the specified topic.
+    def timer_callback(self,data):
+        # Creating a callback to execute at a specified interval.
 
 def main(args=None):
     # Starting the node
@@ -67,16 +78,10 @@ Add dependencies to `package.xml`.
 ...
 ```
 
-#### C++
-### Messages
-#### Python
-#### C++
-### Services
-#### Python
-#### C++
-### Parameters
-#### Python
-#### C++
+### Node in C++
+
+### Custom Messages
+
 
 ## References
 
