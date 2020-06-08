@@ -1,7 +1,7 @@
 ## Basic Description
 ROS is a Open Source infrastructure that is easily learned and ...
 
-## Terminology and COncepts
+## Terminology and Concepts
 - _Nodes_ - 
 A node is a piece of code that will accomplishes a specific function. ROS is structured on the basis that one will create many modular nodes to solve different parts of the overall task. These nodes are connected by a number of different processes: Messages, Services and Parameters.
 - _Messages_ - 
@@ -32,24 +32,31 @@ See [official ROS2 CLI cheat sheet](https://github.com/ubuntu-robotics/ros2_chea
 ## How to code this stuff:
 
 ### Node in Python
-1. Begin by creating a node and defining the functions.
+1. Begin by creating a node and defining the functions. Below shows an basic example node:
 ```
 import rclpy
 from rclpy.node import Node
+#Importing specific messages that are used in the node. 
 from geometry_msgs.msg import Twist
 from sensor_msgs.msg import Joy
 
 class ExampleNode(Node):
     def __init__(self):
         super().__init__('example_node')
+        #Creating a subscriber which reads Joy messages from the topic joy. When read it will execute the subscription_callback with the data.
         self.subscriber = self.create_subscription(Joy, '/joy', self.subscription_callback,10)
+        #Creating a publisher which can be used anywhere in the class to publish data to a topic 
         self.publisher = self.create_publisher(Twist, '/cmd_vel', 1)
+        #Creating a timer that will execute self.timer_callback ever 1 second.
         timer = self.create_timer(1, self.timer_callback)
 
     def subscription_callback(self,data):
-        # Creating a callback to execute when a message is received on the specified topic.
+        """A callback to execute when a message is received on the specified topic."""
+        pass
     def timer_callback(self,data):
-        # Creating a callback to execute at a specified interval.
+        """A callback to execute at a specified interval."""
+        twistMsg = Twist() #Creating a message in python
+        self.publisher.publish(twistMsg) # Publishing the message (Usually defined data as well)
 
 def main(args=None):
     # Starting the node
