@@ -1,5 +1,5 @@
 ## Basic Description
-ROS is a Open Source infrastructure that is easily learned and ...
+ROS is a Open Source infrastructure that is modular and easily implemented if set up properly.
 
 ## Terminology and Concepts
 - _Nodes_ - 
@@ -67,7 +67,7 @@ def main(args=None):
     minimal_publisher.destroy_node()
     rclpy.shutdown()
 ```
-2. Define how the node is called in ROS2. A common way is to make it an executable.
+2. Define how the node is called in ROS2. A common way is to make it an executable after it is built.
 
 Add a new line to console_scripts in `setup.py`.
 ```
@@ -78,7 +78,7 @@ Add a new line to console_scripts in `setup.py`.
         ],
 ...
 ```
-Add dependencies to `package.xml`.
+Add any new dependencies to `package.xml`.
 ```
 ...
 <exec_depend>python_package_dependency</exec_depend>
@@ -88,7 +88,40 @@ Add dependencies to `package.xml`.
 ### Node in C++
 
 ### Custom Messages
+There are many predefined message types in ROS, which you should use whenever possible to prevent incompatibilities with other code. If necessary create a new message type with the following steps. 
 
+- Before you start make sure you are in a package with a CMakLists.txt as messages are built with Cmake.
+1. Create a message directory in your package. `mkdir msg`
 
+2. Create a new message file. `touch MyMsg.msg`
+
+3. Define structure of the message with other primitive types. For example:
+```
+int32 day
+string month
+int32 year
+```
+4. Add the following lines to package.xml
+```
+<buildtool_depend>rosidl_default_generators</buildtool_depend>
+<exec_depend>rosidl_default_runtime</exec_depend>
+<member_of_group>rosidl_interface_packages</member_of_group>
+```
+5. Add the following lines to CMakelists.txt
+```
+find_package(rosidl_default_generators REQUIRED)
+...
+set(msg_files
+  "msg/AddressBook.msg"
+)
+...
+rosidl_generate_interfaces(${PROJECT_NAME}
+  ${msg_files}
+)
+...
+ament_export_dependencies(rosidl_default_runtime)
+
+```
+A similar process can be used to define services.
 ## References
 
