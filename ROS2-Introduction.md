@@ -111,11 +111,9 @@ install(TARGETS
     cpp_code
     DESTINATION lib/${PROJECT_NAME}
 )
-
-3. Add new dependencies to `package.xml` similar to python definition
 ```
 
-3. 
+3. Add new dependencies to `package.xml` similar to python definition
 
 ### Custom Messages
 There are many predefined message types in ROS, which you should use whenever possible to prevent incompatibilities with other code. If necessary create a new message type with the following steps. 
