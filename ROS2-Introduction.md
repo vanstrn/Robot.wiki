@@ -7,11 +7,11 @@ A node is a piece of code that accomplishes a specific function. ROS is structur
 - _Messages_ - 
 A message is a structured piece of data that is sent between different nodes. This is the main way information is shared between nodes in ROS. Messages types are defined beforehand and have to conform to the defined structure.
 - _Topic_ - 
-A topic is a channel which is used to pass messages a specific message type. This is the primary way to control how information is passed between different nodes. 
+A topic is a named channel which is used to pass messages of a specific message type. This is the primary way to control how information is passed between different nodes. 
 - _Subscribing/Publishing_ -
-Subscribing is the act when a node actively requests information from a specific topic. Publishing is sending a message on specific topic.
+Subscribing is the act when a node actively requests information from a specific topic. Publishing is sending a message on a specific topic.
 - _Services_ -
-A service is call/return based method, which operates similar to a message. Data is sent on a specific service topic and it expects a defined return signal.
+A service is call/return based method, which operates similar to a message. Data is sent with a service call and it expects a defined return signal.
 - _Parameters_ -
 Parameters are a way to control a Node's functionality from the outside.
 
