@@ -3,7 +3,7 @@ ROS is a Open Source infrastructure that is modular and easily implemented if se
 
 ## Terminology and Concepts
 - _Nodes_ - 
-A node is a piece of code that will accomplishes a specific function. ROS is structured on the basis that one will create many modular nodes to solve different parts of the overall task. These nodes are connected by a number of different processes: Messages, Services and Parameters.
+A node is a piece of code that accomplishes a specific function. ROS is structured on the basis that one will create many modular nodes to solve different parts of the overall task. These nodes are connected by a number of different processes: Messages, Services and Parameters.
 - _Messages_ - 
 A message is a structured piece of data that is sent between different nodes. This is the main way information is shared between nodes in ROS. Messages types are defined beforehand and have to conform to the defined structure.
 - _Topic_ - 
@@ -19,6 +19,8 @@ Parameters are a way to control a Node's functionality from the outside.
 ## Installation?
 - For system install follow instructions [here](https://index.ros.org/doc/ros2/Installation/)
 - ROS2 can also be reliably run inside of a Docker image. Use one of the images present in this repo.
+
+
 ## Command Line Interface
 ROS2 has a pretty good CLI that can be used to easily debug whether a your code is working properly. The following are a few ways that one can use it to debug.
 - `ros2 --help` - Standard help interface.
