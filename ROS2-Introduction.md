@@ -1,5 +1,5 @@
 ## Basic Description
-ROS is a Open Source infrastructure that is modular and easily implemented if set up properly.
+ROS is a Open Source messaging infrastructure which is extremely modular.
 
 ## Terminology and Concepts
 - _Nodes_ - 
